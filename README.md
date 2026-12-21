@@ -31,6 +31,3 @@ The Smart Lost and Found Management System is a web-based application developed 
 3. Run the application:
    `python app.py`
 4. Open the local URL in your browser.
-
-## Developed By
-Nisarga Shinde
