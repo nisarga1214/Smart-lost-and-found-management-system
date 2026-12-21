@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Item | Findora</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">✦ FINDORA</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/items">Explore Items</a>
+    </div>
+</nav>
+
+<div class="form-page">
+
+    <div class="form-box">
+
+        <span class="eyebrow">MAKE A REPORT</span>
+
+        <h1>Report an Item ✨</h1>
+
+        <p>Share the details of your lost or found item.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form action="/add" method="POST">
+
+            <label>Item Name *</label>
+            <input
+                type="text"
+                name="item_name"
+                placeholder="Example: Black Wallet"
+                maxlength="100"
+                required
+            >
+
+            <label>Category *</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Documents">Documents</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Books">Books</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Item Type *</label>
+            <select name="item_type" required>
+                <option value="Lost">Lost Item</option>
+                <option value="Found">Found Item</option>
+            </select>
+
+            <label>Location *</label>
+            <input
+                type="text"
+                name="location"
+                placeholder="Where was it lost or found?"
+                maxlength="150"
+                required
+            >
+
+            <label>Description</label>
+            <textarea
+                name="description"
+                placeholder="Describe your item..."
+                maxlength="1000"
+            ></textarea>
+
+            <label>Contact Number *</label>
+            <input
+                type="tel"
+                name="contact"
+                placeholder="Enter 10 digit mobile number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+
+            <button type="submit" class="submit-btn">
+                Submit Report →
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    <h3>✦ FINDORA</h3>
+    <p>Helping Lost Things Find Their Way Home.</p>
+</footer>
+
+</body>
+</html>

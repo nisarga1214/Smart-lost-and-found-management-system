@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Items | Findora</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">✦ FINDORA</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/add" class="nav-btn">+ Report Item</a>
+    </div>
+</nav>
+
+<section class="explore-section">
+
+    <span class="eyebrow">DISCOVER & RECONNECT</span>
+
+    <h1>Explore Lost & Found Items</h1>
+
+    <p>Find items reported by other people.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="GET" action="/items" class="search-box">
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search item, category or location..."
+        >
+
+        <select name="type">
+
+            <option value="">All Items</option>
+
+            <option value="Lost"
+                {% if selected_type == 'Lost' %}selected{% endif %}>
+                Lost
+            </option>
+
+            <option value="Found"
+                {% if selected_type == 'Found' %}selected{% endif %}>
+                Found
+            </option>
+
+        </select>
+
+        <button type="submit">Search 🔎</button>
+
+    </form>
+
+    <div class="item-grid">
+
+        {% for item in items %}
+
+        <div class="item-card">
+
+            <span class="status {{ item['item_type']|lower }}">
+                {{ item['item_type'] }}
+            </span>
+
+            <h3>{{ item['item_name'] }}</h3>
+
+            <p>📁 Category: {{ item['category'] }}</p>
+
+            <p>📍 Location: {{ item['location'] }}</p>
+
+            <p>
+                {{ item['description'] or 'No description available.' }}
+            </p>
+
+            <p>📞 Contact: {{ item['contact'] }}</p>
+
+            <p class="date-text">
+                Reported: {{ item['created_at'] }}
+            </p>
+
+            <form
+                method="POST"
+                action="{{ url_for('delete_item', item_id=item['id']) }}"
+                onsubmit="return confirm('Are you sure you want to delete this report?')"
+            >
+
+                <button type="submit" class="delete-btn">
+                    Delete Report
+                </button>
+
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>🔍 No Items Found</h3>
+            <p>Try another search or report a new item.</p>
+            <a href="/add" class="primary-btn">Report Item</a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>✦ FINDORA</h3>
+    <p>Connecting People Through Kindness.</p>
+</footer>
+
+</body>
+</html>

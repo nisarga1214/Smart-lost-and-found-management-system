@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Findora | Home</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">✦ FINDORA</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/items">Explore Items</a>
+        <a href="/add" class="nav-btn">+ Report Item</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <span class="eyebrow">SMART LOST & FOUND PORTAL</span>
+
+        <h1>
+            Lost Something?
+            <br>
+            <span>We'll Help You Find It.</span>
+        </h1>
+
+        <p>
+            Find your lost belongings and help others
+            reconnect with their valuable items.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/add" class="primary-btn">Report an Item →</a>
+            <a href="/items" class="outline-btn">Explore Items</a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-icon">🔎</div>
+        <div class="floating-card">✨ Find what matters</div>
+        <div class="floating-card second">💜 Helping people reconnect</div>
+    </div>
+</section>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <h2>{{ total }}</h2>
+        <p>Total Reports</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🔍</div>
+        <h2>{{ lost }}</h2>
+        <p>Lost Items</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🎁</div>
+        <h2>{{ found }}</h2>
+        <p>Found Items</p>
+    </div>
+
+</section>
+
+<section class="recent-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">LATEST UPDATES</span>
+            <h2>Recently Reported Items</h2>
+            <p>Explore the latest reports.</p>
+        </div>
+
+        <a href="/items" class="view-link">View All →</a>
+    </div>
+
+    <div class="item-grid">
+
+        {% for item in recent %}
+
+        <div class="item-card">
+
+            <span class="status {{ item['item_type']|lower }}">
+                {{ item['item_type'] }}
+            </span>
+
+            <h3>{{ item['item_name'] }}</h3>
+
+            <p>📁 {{ item['category'] }}</p>
+            <p>📍 {{ item['location'] }}</p>
+
+            <a href="/items" class="card-link">Explore →</a>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>No Reports Yet!</h3>
+            <p>Be the first person to report an item.</p>
+            <a href="/add" class="primary-btn">Add First Item</a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="bottom-banner">
+    <h2>Have You Found Something?</h2>
+    <p>Your small action can make someone's day.</p>
+    <a href="/add" class="primary-btn">Report Found Item →</a>
+</section>
+
+<footer>
+    <h3>✦ FINDORA</h3>
+    <p>Connecting Lost Belongings With Their Owners.</p>
+    <p>© 2026 Findora | Smart Lost & Found Portal</p>
+</footer>
+
+</body>
+</html>
